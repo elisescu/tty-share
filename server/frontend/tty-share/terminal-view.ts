@@ -11,7 +11,7 @@ function estimatedKeyboard(): number {
     const portrait = window.matchMedia('(orientation: portrait)').matches;
     const tall = Math.max(screen.width, screen.height);
     const short = Math.min(screen.width, screen.height);
-    return portrait ? tall * 0.46 : short * 0.62;
+    return portrait ? tall * 0.40 : short * 0.55;
 }
 
 // The terminal plus the touch key bar, pinned to the visual viewport so the bar rides on top
