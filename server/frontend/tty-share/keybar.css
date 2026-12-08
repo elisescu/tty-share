@@ -1,0 +1,167 @@
+/* Extra keys for touch devices. Colours follow the system keyboard so the bar reads as part of it. */
+.keybar {
+    --kb-bg: #d1d4d9;
+    --key: #fcfcfe;
+    --key-secondary: #abb0ba;
+    --key-fg: #0c0c0e;
+    --key-shadow: #8a8c91;
+    --armed: #0a7cf0;
+    --armed-fg: #ffffff;
+    --key-h: 38px;
+    --gap: 6px;
+
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap) max(var(--gap), env(safe-area-inset-right, 0px)) calc(var(--gap) + env(safe-area-inset-bottom, 0px)) max(var(--gap), env(safe-area-inset-left, 0px));
+    background: var(--kb-bg);
+    font-family: -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+    .keybar {
+        --kb-bg: #2b2b2d;
+        --key: #6a6a6e;
+        --key-secondary: #454548;
+        --key-fg: #ffffff;
+        --key-shadow: #111113;
+        --armed: #3d9bff;
+    }
+}
+
+.kb-open .keybar {
+    padding-bottom: var(--gap);
+}
+.keybar.extras-hidden .kb-extras {
+    display: none;
+}
+
+.kb-row {
+    display: flex;
+    gap: var(--gap);
+    min-width: 0;
+}
+.kb-spacer {
+    flex: 1;
+}
+
+.keybar .key {
+    flex: none;
+    min-width: 38px;
+    height: var(--key-h);
+    padding: 0 7px;
+    border: 0;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    background: var(--key);
+    color: var(--key-fg);
+    box-shadow: 0 1px 0 var(--key-shadow);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1;
+    transition: background-color 80ms;
+}
+.keybar .key-secondary,
+.keybar .key.is-pressed,
+.keybar .key.is-held {
+    background: var(--key-secondary);
+}
+.keybar .key-secondary.is-pressed {
+    background: var(--key);
+}
+.keybar .key.is-armed {
+    background: var(--armed);
+    color: var(--armed-fg);
+}
+
+.kb-more {
+    min-width: 34px;
+    padding: 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* Collapsed, the bar takes no height and leaves a small handle over the terminal's corner. */
+.kb-handle {
+    display: none !important;
+    position: absolute;
+    right: max(var(--gap), env(safe-area-inset-right, 0px));
+    bottom: calc(100% + var(--gap));
+    min-width: 44px;
+    opacity: 0.85;
+}
+.keybar.bar-collapsed {
+    padding-top: 0;
+    background: transparent;
+}
+.keybar.bar-collapsed .kb-row {
+    display: none;
+}
+.keybar.bar-collapsed .kb-handle {
+    display: grid !important;
+}
+.kb-open .keybar.bar-collapsed {
+    padding-bottom: 0;
+}
+
+.kb-extras .key {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+}
+.kb-extras .key-symbol {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.joystick {
+    position: relative;
+    width: 76px;
+    padding: 0;
+    touch-action: none;
+}
+.joystick .arr {
+    position: absolute;
+    font-size: 13px;
+    line-height: 1;
+    transition: opacity 120ms;
+}
+.joystick .up    { top: 2px;    left: 50%; transform: translateX(-50%); }
+.joystick .down  { bottom: 2px; left: 50%; transform: translateX(-50%); }
+.joystick .left  { left: 9px;   top: 50%;  transform: translateY(-50%); }
+.joystick .right { right: 9px;  top: 50%;  transform: translateY(-50%); }
+.keybar .joystick.is-active {
+    background: var(--key-secondary);
+}
+.joystick.is-active .arr {
+    opacity: 0.25;
+}
+.joystick[data-dir="up"] .up,
+.joystick[data-dir="down"] .down,
+.joystick[data-dir="left"] .left,
+.joystick[data-dir="right"] .right {
+    opacity: 1;
+}
+
+@media (max-width: 360px) {
+    .keybar { --gap: 5px; }
+    .keybar .key { min-width: 34px; padding: 0 5px; font-size: 14px; }
+    .joystick { width: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .keybar .key, .joystick .arr { transition: none; }
+}
+
+/* A mouse-and-keyboard browser has real keys. */
+@media (hover: hover), (pointer: fine) {
+    .keybar {
+        display: none;
+    }
+}
